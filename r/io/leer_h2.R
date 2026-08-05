@@ -1,15 +1,16 @@
 # =============================================================================
-# load_csep_from_h2.R
-# Carga compartida: H2 mem:csep → Acciones / Documentos / AdminUF
-# Usado por Acciones_PIN_h2.R y Acciones_PIN_h2_oracle.R
+# io/leer_h2.R
+# ENTRADA generica del arquetipo: H2 mem:csep -> Acciones / Documentos / AdminUF
+# (migrado de load_csep_from_h2.R)
 #
 # Requisito: options(java.parameters=...) ANTES de library(RJDBC)/rJava
 # Uso:
-#   source(file.path(root, "r", "load_csep_from_h2.R"))
-#   datos <- load_csep_from_h2(root)
+#   source(file.path(root, "r", "io", "leer_h2.R"))
+#   datos <- leer_h2(root)
+#   datos$Acciones / datos$Documentos / datos$AdminUF
 # =============================================================================
 
-load_csep_from_h2 <- function(root) {
+leer_h2 <- function(root) {
   h2_jars <- list.files(file.path(root, "h2", "lib"), pattern = "^h2-[0-9].*\\.jar$", full.names = TRUE)
   h2_jar <- if (length(h2_jars) > 0) h2_jars[1] else file.path(root, "h2", "lib", "h2.jar")
   if (!file.exists(h2_jar)) stop("No se encuentra: ", h2_jar)

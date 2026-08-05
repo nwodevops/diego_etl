@@ -20,12 +20,13 @@ Ver: docs/reposep_acciones_ubigeo.sql
 
 Script R
 --------
-r/Acciones_PIN_h2_oracle.R
+r/main.R
   1) Lee staging H2 (mem:csep)
-  2) Aplica lógica PIN
-  3) TRUNCATE + INSERT en REPOSEP.ACCIONES_UBIGEO
+  2) Aplica lógica PIN (r/logica/acciones_pin.R)
+  3) TRUNCATE + INSERT en REPOSEP.RPT_ACCIONES_UBIGEO
+  (I/O en r/io/; conexión real en r/io/escribir_oracle.R)
   (no genera Excel; la versión Excel sigue en r/Acciones_PIN_h2.R)
 
 Uso
 ---
-Rscript r/Acciones_PIN_h2_oracle.R
+Rscript r/main.R

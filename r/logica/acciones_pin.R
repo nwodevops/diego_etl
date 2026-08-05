@@ -1,48 +1,16 @@
 # =============================================================================
-# Acciones_PIN_h2_oracle.R
-# Lee H2 (vía load_csep_from_h2.R) + lógica PIN → Oracle REPOCSEP (sin Excel).
-# Destino: REPOCSEP.RPT_ACCIONES_UBIGEO
+# logica/acciones_pin.R  --  LOGICA DE NEGOCIO (bloque pristine, no modificar)
 #
-# Requisito:
-#   - H2 TCP up (h2\scripts\reset_and_create.bat + pipelines Hop)
-#   - Oracle REPOCSEP up + tabla creada (docs/rpt_acciones_ubigeo.sql)
-#   - lib/ojdbc11.jar
-# Uso: Rscript r/Acciones_PIN_h2_oracle.R
+# Contrato de entrada (variables en el entorno, dejadas por r/io/leer_h2.R):
+#   Acciones   : data.frame con las columnas de SISUD.CSEP_ACCIONES_VIEW
+#   Documentos : data.frame con las columnas de SISUD.CSEP_DOCUMENTOS_VIEW
+#   AdminUF    : data.frame con las columnas de SISUD.CSEP_ADMINUF_VIEW
+#
+# Contrato de salida (queda en el entorno):
+#   Acciones_Ubigeo : data.frame de 15 columnas (ver r/CONTRATO.md)
+#
+# El bloque de abajo es la logica del developer: NO MODIFICAR.
 # =============================================================================
-
-# Heap JVM antes de cargar rJava (Documentos ~724k filas)
-options(java.parameters = c("-Xmx6g", "-Xms512m"))
-
-suppressPackageStartupMessages({
-  .libPaths(c(path.expand("~/R/library"), .libPaths()))
-  library(RJDBC)
-  library(dplyr)
-  library(stringr)
-  library(tidyr)
-  library(lubridate)
-})
-
-args_cmd <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", args_cmd, value = TRUE)
-script_path <- if (length(file_arg)) {
-  normalizePath(sub("^--file=", "", file_arg), mustWork = TRUE)
-} else {
-  normalizePath("r/Acciones_PIN_h2_oracle.R")
-}
-root <- normalizePath(file.path(dirname(script_path), ".."), mustWork = TRUE)
-
-ojdbc_jar <- file.path(root, "lib", "ojdbc11.jar")
-if (!file.exists(ojdbc_jar)) stop("No se encuentra: ", ojdbc_jar)
-
-# =============================================================================
-# Carga JDBC H2 (módulo compartido)
-# =============================================================================
-source(file.path(root, "r", "load_csep_from_h2.R"))
-datos <- load_csep_from_h2(root)
-Acciones   <- datos$Acciones
-Documentos <- datos$Documentos
-AdminUF    <- datos$AdminUF
-
 # =============================================================================
 # Lógica pristine (copiada de Acciones_PIN (1).R L22–136) — no modificar
 # =============================================================================
@@ -161,47 +129,3 @@ if("dpto"=="dpto"){
   
   rm(Acc_insitu,Acc_gabinete)
 }
-
-# =============================================================================
-# Salida Oracle REPOCSEP (sin Excel)
-# Tabla: REPOCSEP.RPT_ACCIONES_UBIGEO — DDL en docs/rpt_acciones_ubigeo.sql
-# =============================================================================
-Acciones_Ubigeo <- Acciones_Ubigeo %>%
-  mutate(across(where(is.factor), as.character)) %>%
-  mutate(FEFIN = format(as.Date(FEFIN), "%Y-%m-%d %H:%M:%S")) %>%
-  as.data.frame(stringsAsFactors = FALSE)
-
-drv_ora <- JDBC("oracle.jdbc.OracleDriver", ojdbc_jar)
-# con_ora <- dbConnect(
-#   drv_ora,
-#   "jdbc:oracle:thin:@//localhost:1522/REPOSEP",
-#   "REPOSEP",
-#   "reposep"
-# )
-
-con_ora <- dbConnect(
-  drv_ora,
-  "jdbc:oracle:thin:@//10.6.0.15:1532/dvoefacore",
-  "REPOCSEP",
-  "desarrollo24"
-)
-
-on.exit(try(dbDisconnect(con_ora), silent = TRUE), add = TRUE)
-
-dbSendUpdate(con_ora, "ALTER SESSION SET NLS_DATE_FORMAT = 'YYYY-MM-DD HH24:MI:SS'")
-dbSendUpdate(con_ora, "TRUNCATE TABLE REPOCSEP.RPT_ACCIONES_UBIGEO")
-dbWriteTable(
-  con_ora,
-  "RPT_ACCIONES_UBIGEO",
-  Acciones_Ubigeo,
-  overwrite = FALSE,
-  append = TRUE,
-  row.names = FALSE
-)
-
-n_out <- dbGetQuery(con_ora, "SELECT COUNT(*) AS N FROM REPOCSEP.RPT_ACCIONES_UBIGEO")$N
-dbDisconnect(con_ora)
-on.exit(NULL)
-
-message("Acciones_Ubigeo: ", nrow(Acciones_Ubigeo), " filas → REPOCSEP.RPT_ACCIONES_UBIGEO (", n_out, " en BD)")
-message("Listo (H2 → Oracle REPOCSEP).")

@@ -5,7 +5,7 @@
 -- JDBC     : jdbc:oracle:thin:@//localhost:1522/REPOSEP
 --
 -- Crear manualmente en el esquema REPOSEP. El script R
--- r/Acciones_PIN_h2_oracle.R hace TRUNCATE + INSERT (no CREATE).
+-- r/main.R hace TRUNCATE + INSERT (no CREATE).
 -- =============================================================================
 
 -- Conectar como REPOSEP, luego:

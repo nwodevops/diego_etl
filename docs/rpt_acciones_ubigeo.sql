@@ -5,7 +5,7 @@
 -- JDBC     : jdbc:oracle:thin:@//10.6.0.15:1532/dvoefacore
 --
 -- Crear manualmente conectado como REPOCSEP. El script R
--- r/Acciones_PIN_h2_oracle.R hace TRUNCATE + INSERT (no CREATE).
+-- r/main.R hace TRUNCATE + INSERT (no CREATE).
 -- =============================================================================
 
 CREATE TABLE REPOCSEP.RPT_ACCIONES_UBIGEO (
