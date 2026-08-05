@@ -1,0 +1,64 @@
+{
+  "variables": [
+    {
+      "name": "DB_H2_URL",
+      "value": "jdbc:h2:tcp://localhost:9092/mem:csep;DB_CLOSE_DELAY=-1;MODE=Oracle;DATABASE_TO_UPPER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_RECONNECT=TRUE",
+      "description": "JDBC URL H2 Local - BD mem:csep"
+    },
+    {
+      "name": "DB_H2_HOST",
+      "value": "localhost",
+      "description": "Host H2 Local"
+    },
+    {
+      "name": "DB_H2_PORT",
+      "value": "9092",
+      "description": "Puerto H2 Local"
+    },
+    {
+      "name": "DB_H2_DATABASE",
+      "value": "mem:csep",
+      "description": "Base H2 Local"
+    },
+    {
+      "name": "DB_H2_USERNAME",
+      "value": "sa",
+      "description": "Usuario H2 Local"
+    },
+    {
+      "name": "DB_H2_PASSWORD",
+      "value": "csep",
+      "description": "Password H2 Local"
+    },
+    {
+      "name": "DB_ORA_URL",
+      "value": "jdbc:oracle:thin:@//odaprod-scan:1534/oefabd",
+      "description": "JDBC URL Oracle CSEP Local (oficina, datos reales)"
+    },
+    {
+      "name": "DB_ORA_HOST",
+      "value": "odaprod-scan",
+      "description": "Host Oracle CSEP Local"
+    },
+    {
+      "name": "DB_ORA_PORT",
+      "value": "1534",
+      "description": "Puerto Oracle CSEP Local"
+    },
+    {
+      "name": "DB_ORA_DATABASE",
+      "value": "oefabd",
+      "description": "Service Oracle CSEP Local"
+    },
+    {
+      "name": "DB_ORA_USERNAME",
+      "value": "CSEPDV",
+      "description": "Usuario Oracle CSEP Local"
+    },
+    {
+      "name": "DB_ORA_PASSWORD",
+      "value": "vWqFlNPWZQ0Fov",
+      "description": "Password Oracle CSEP Local"
+    }
+  ]
+}

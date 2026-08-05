@@ -1,0 +1,31 @@
+Instancia 2 — REPOSEP (destino PIN, sin Excel)
+==============================================
+
+Contenedor    : oracle-xe-reposep
+Host          : localhost
+Puerto        : 1522
+Tipo          : Service name (no SID)
+Service name  : REPOSEP
+Usuario       : REPOSEP
+Password      : reposep
+JDBC          : jdbc:oracle:thin:@//localhost:1522/REPOSEP
+
+Tabla destino
+-------------
+REPOSEP.ACCIONES_UBIGEO
+
+DDL (crear manualmente)
+-----------------------
+Ver: docs/reposep_acciones_ubigeo.sql
+
+Script R
+--------
+r/Acciones_PIN_h2_oracle.R
+  1) Lee staging H2 (mem:csep)
+  2) Aplica lógica PIN
+  3) TRUNCATE + INSERT en REPOSEP.ACCIONES_UBIGEO
+  (no genera Excel; la versión Excel sigue en r/Acciones_PIN_h2.R)
+
+Uso
+---
+Rscript r/Acciones_PIN_h2_oracle.R
