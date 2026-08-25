@@ -97,7 +97,8 @@ no debe preocuparse por formatos de escritura.
 ## Reglas
 
 - **No modificar** el bloque marcado como lógica del developer (pristine) en
-  `r/logica/acciones_pin.R`.
+  `r/logica/acciones_pin.R` (origen: `docs/new_version/Acciones_actualizado (2).R`).
+  Solo reemplazar en migraciones explícitas de nueva versión del script de negocio.
 - `options(java.parameters=...)` debe ejecutarse **antes** de `library(RJDBC)`/`rJava`
   (ver `r/main.R` L34; no mover esa línea).
 - Documentos de conexión reales (hosts/passwords) NO deben ir al repositorio.
