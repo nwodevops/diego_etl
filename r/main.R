@@ -58,7 +58,7 @@ AdminUF    <- datos$AdminUF
 source(file.path(root, "r", "logica", "acciones_pin.R"))
 
 # =============================================================================
-# 4. SALIDA (data.frame -> Oracle REPOCSEP)
+# 4. SALIDA (data.frame -> Oracle DB_ORA_OUT_* de project-config)
 # =============================================================================
 source(file.path(root, "r", "io", "escribir_oracle.R"))
-escribir_oracle(Acciones_Ubigeo, ojdbc_jar = ojdbc_jar)
+escribir_oracle(Acciones_Ubigeo, ojdbc_jar = ojdbc_jar, root = root)

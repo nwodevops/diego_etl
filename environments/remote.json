@@ -1,6 +1,11 @@
 {
   "variables": [
     {
+      "name": "SCRIPT_EXT",
+      "value": "bat",
+      "description": "Extension scripts shell (Windows remote)"
+    },
+    {
       "name": "DB_H2_URL",
       "value": "jdbc:h2:tcp://localhost:9092/mem:csep;DB_CLOSE_DELAY=-1;MODE=Oracle;DATABASE_TO_UPPER=TRUE;DEFAULT_NULL_ORDERING=HIGH;AUTO_RECONNECT=TRUE",
       "description": "JDBC URL H2 - BD mem:csep (in-memory, igual en todos los entornos)"
@@ -32,33 +37,68 @@
     },
     {
       "name": "DB_ORA_URL",
-      "value": "jdbc:oracle:thin:@//localhost:1521/FREEPDB1",
-      "description": "JDBC URL Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "jdbc:oracle:thin:@//odaprod-scan:1534/oefabd",
+      "description": "JDBC URL Oracle input Remote (odaprod-scan)"
     },
     {
       "name": "DB_ORA_HOST",
-      "value": "localhost",
-      "description": "Host Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "odaprod-scan",
+      "description": "Host Oracle input Remote"
     },
     {
       "name": "DB_ORA_PORT",
-      "value": "1521",
-      "description": "Puerto Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "1534",
+      "description": "Puerto Oracle input Remote"
     },
     {
       "name": "DB_ORA_DATABASE",
-      "value": "/FREEPDB1",
-      "description": "Service Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "oefabd",
+      "description": "Service Oracle input Remote"
     },
     {
       "name": "DB_ORA_USERNAME",
-      "value": "SISUD",
-      "description": "Usuario Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "CSEPDV",
+      "description": "Usuario Oracle input Remote"
     },
     {
       "name": "DB_ORA_PASSWORD",
-      "value": "sisud",
-      "description": "Password Oracle CSEP Remote (Oracle XE de casa)"
+      "value": "vWqFlNPWZQ0Fov",
+      "description": "Password Oracle input Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_URL",
+      "value": "jdbc:oracle:thin:@//10.6.0.15:1532/dvoefacore",
+      "description": "JDBC URL Oracle output Remote (dvoefacore)"
+    },
+    {
+      "name": "DB_ORA_OUT_HOST",
+      "value": "10.6.0.15",
+      "description": "Host Oracle output Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_PORT",
+      "value": "1532",
+      "description": "Puerto Oracle output Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_DATABASE",
+      "value": "dvoefacore",
+      "description": "Service Oracle output Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_USERNAME",
+      "value": "REPOCSEP",
+      "description": "Usuario Oracle output Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_PASSWORD",
+      "value": "desarrollo24",
+      "description": "Password Oracle output Remote"
+    },
+    {
+      "name": "DB_ORA_OUT_SCHEMA",
+      "value": "REPOCSEP",
+      "description": "Schema Oracle output Remote"
     }
   ]
 }

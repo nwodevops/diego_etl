@@ -31,7 +31,7 @@
       <attributes_hac/>
     </action>
     <action>
-      <filename/>
+      <filename>${PROJECT_HOME}/h2/scripts/reset_and_create.${SCRIPT_EXT}</filename>
       <work_directory>${PROJECT_HOME}</work_directory>
       <arguments/>
       <arg_from_previous>N</arg_from_previous>
@@ -43,11 +43,8 @@
       <loglevel>Basic</loglevel>
       <exec_per_row>N</exec_per_row>
       <set_append_logfile>N</set_append_logfile>
-      <insertScript>Y</insertScript>
-      <script>@echo off
-cd /d "${PROJECT_HOME}"
-call h2\scripts\reset_and_create.bat
-</script>
+      <insertScript>N</insertScript>
+      <script/>
       <name>Reset H2 clean</name>
       <description>stop + start H2 mem + DDL SISUD</description>
       <type>SHELL</type>
@@ -142,7 +139,7 @@ call h2\scripts\reset_and_create.bat
       <attributes_hac/>
     </action>
     <action>
-      <filename/>
+      <filename>${PROJECT_HOME}/r/run_main.${SCRIPT_EXT}</filename>
       <work_directory>${PROJECT_HOME}</work_directory>
       <arguments/>
       <arg_from_previous>N</arg_from_previous>
@@ -154,11 +151,8 @@ call h2\scripts\reset_and_create.bat
       <loglevel>Basic</loglevel>
       <exec_per_row>N</exec_per_row>
       <set_append_logfile>N</set_append_logfile>
-      <insertScript>Y</insertScript>
-      <script>@echo off
-cd /d "${PROJECT_HOME}"
-"C:\Program Files\R\R-4.3.3\bin\Rscript.exe" r/main.R
-</script>
+      <insertScript>N</insertScript>
+      <script/>
       <name>Run Acciones_PIN</name>
       <description>Rscript lee H2, aplica lógica PIN y escribe Oracle RPT_ACCIONES_UBIGEO</description>
       <type>SHELL</type>
@@ -226,8 +220,8 @@ cd /d "${PROJECT_HOME}"
   <notepads>
     <notepad>
       <note>Fase 2: Oracle → H2 mem (reset cada corrida) → R PIN → Oracle RPT_ACCIONES_UBIGEO.
-Conexiones: oracle_csep + h2_csep (variables DB_ORA_* / DB_H2_* de project-config.json).
-Shells (Windows): Git Bash para reset H2; Rscript r/main.R.</note>
+Conexiones: oracle_csep + h2_csep (variables DB_ORA_* / DB_H2_*).
+Shells: SCRIPT_EXT=sh (Linux local) o bat (Windows remote). reset_and_create + run_main.</note>
       <fontname>Segoe UI</fontname>
       <fontsize>11</fontsize>
       <fontbold>N</fontbold>
